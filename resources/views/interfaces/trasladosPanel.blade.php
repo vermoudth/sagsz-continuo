@@ -7,13 +7,14 @@
     <div class="flex justify-end" x-data="{ showAdd: false }">
 
       <!-- Botón que abre el modal -->
+       @can('traslados.crear')
       <button 
         @click="showAdd = true"
         class="bg-indigo-600 text-white px-3 py-1.5 rounded-md shadow hover:bg-indigo-700 transition duration-200 text-sm flex items-center gap-2">
         <i class="fas fa-plus text-sm"></i>
         Añadir traslado
       </button>
-
+      @endcan
       <!-- Modal -->
       <div 
         x-show="showAdd" 

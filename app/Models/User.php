@@ -5,12 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use App\Models\Rol;
-use App\Models\Animal;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, HasRoles;
 
     protected $table = 'usuarios';
 
@@ -18,7 +17,6 @@ class User extends Authenticatable
         'identificacion',
         'nombre',
         'password',
-        'rol_id',
     ];
 
     protected $hidden = [
@@ -33,13 +31,4 @@ class User extends Authenticatable
         ];
     }
 
-    public function rol()
-    {
-        return $this->belongsTo(Rol::class, 'rol_id');
-    }
-
-    public function animales()
-{
-    return $this->hasMany(Animal::class, 'responsable_id');
-}
 }

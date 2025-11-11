@@ -28,12 +28,14 @@
 
     <!-- Botón + Modal para añadir crianza -->
     <div class="flex justify-end" x-data="{ showAdd: false }">
+      @can('crianza.crear')
       <button 
         @click="showAdd = true"
         class="bg-orange-600 text-white px-3 py-1.5 rounded-md shadow hover:bg-orange-700 transition duration-200 text-sm flex items-center gap-2"
       >
         <i class="fas fa-plus text-sm"></i> Añadir Crianza
       </button>
+      @endcan
 
       <!-- Modal Añadir Crianza -->
       <div 
@@ -164,6 +166,7 @@
 
           <!-- Botones en fila -->
           <div class="mt-4 flex gap-3 justify-end">
+            @can('crianza.editar')
             <button 
               @click="$dispatch('open-edit-crianza', { 
                 id: {{ $crianza->id }}, 
@@ -176,12 +179,15 @@
             >
               Editar
             </button>
+            @endcan
+            @can('crianza.eliminar')
             <button 
               @click="$dispatch('open-delete-crianza', { id: {{ $crianza->id }} })"
               class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-white text-sm font-semibold transition"
             >
               Eliminar
             </button>
+            @endcan
           </div>
         </div>
       @empty

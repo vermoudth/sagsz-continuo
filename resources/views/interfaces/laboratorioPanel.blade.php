@@ -7,12 +7,14 @@
     <div class="flex justify-end" x-data="{ showAdd: false }">
       
       <!-- Botón que abre el modal -->
+       @can('laboratorio.crear')
       <button 
         @click="showAdd = true"
         class="bg-blue-600 text-white px-3 py-1.5 rounded-md shadow hover:bg-blue-700 transition duration-200 text-sm flex items-center gap-2">
         <i class="fas fa-plus text-sm"></i>
         Añadir Laboratorio
       </button>
+      @endcan
 
       <!-- Modal -->
       <div 
@@ -155,6 +157,7 @@
 
           <!-- Botones de acciones -->
           <div class="flex justify-end gap-2 mt-4">
+            @can('laboratorio.editar')
             <button 
               @click="$dispatch('open-edit-laboratorio', { 
                 id: {{ $lab->id }}, 
@@ -169,6 +172,8 @@
             >
               <i class="fas fa-edit"></i> Editar
             </button>
+            @endcan
+            @can('laboratorio.eliminar')
             <button 
               @click="$dispatch('open-delete-laboratorio', { id: {{ $lab->id }} })"
               class="px-3 py-1 bg-red-600 hover:bg-red-700 text-white rounded text-sm flex items-center gap-1"
@@ -176,6 +181,7 @@
             >
               <i class="fas fa-trash-alt"></i> Eliminar
             </button>
+            @endcan
           </div>
         </div>
       @empty

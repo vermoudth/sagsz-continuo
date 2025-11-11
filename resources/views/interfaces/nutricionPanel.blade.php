@@ -7,13 +7,14 @@
     <div class="flex justify-end" x-data="{ showAdd: false }">
       
       <!-- Botón que abre el modal -->
+       @can('nutricion.crear')
       <button 
         @click="showAdd = true"
         class="bg-green-600 text-white px-3 py-1.5 rounded-md shadow hover:bg-green-700 transition duration-200 text-sm flex items-center gap-2">
         <i class="fas fa-plus text-sm"></i>
         Añadir Nutrición
       </button>
-
+      @endcan
       <!-- Modal -->
       <div 
         x-show="showAdd" 
@@ -159,6 +160,7 @@
 
           <!-- Botones de acciones -->
           <div class="flex justify-end gap-2 mt-4">
+            @can('nutricion.editar')
             <button 
               @click="$dispatch('open-edit-nutricion', { 
                 id: {{ $nutricion->id }}, 
@@ -171,11 +173,14 @@
               class="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-sm">
               Editar
             </button>
+            @endcan
+            @can('nutricion.eliminar')
             <button 
               @click="$dispatch('open-delete-nutricion', { id: {{ $nutricion->id }} })"
               class="px-3 py-1 bg-red-600 hover:bg-red-700 text-white rounded text-sm">
               Eliminar
             </button>
+            @endcan
           </div>
         </div>
       @empty
